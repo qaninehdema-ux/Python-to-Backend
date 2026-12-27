@@ -1,0 +1,16 @@
+import random
+import string
+length=int(input("please enter length pin code: "))
+number_digits=int(input("please enter number of digits: "))
+number_uppercase=int(input("please enter number of uppercase: "))
+number_lowercase=int(input("please enter number of lowercase: "))
+if length==number_digits+number_uppercase+number_lowercase:
+    letters_capital=random.choices(string.ascii_uppercase,k=number_uppercase)
+    letter_lowercase=random.choices(string.ascii_lowercase,k=number_lowercase)
+    digits=random.choices(string.digits,k=number_digits)
+    verification_code=letter_lowercase+digits+letters_capital
+    random.shuffle(verification_code)
+    final_code=" ".join(verification_code)
+    print(final_code)
+else:
+    print("Invalid input")
